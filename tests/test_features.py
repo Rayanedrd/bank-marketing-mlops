@@ -24,9 +24,17 @@ def test_cible():
 
 def test_meme_calcul_entrainement_et_prediction():
     df = load_bank_data()
-    # à l'entraînement : tout le fichier
     entrainement = build_features(df).iloc[[0]].reset_index(drop=True)
-    # en production : UN nouveau client, sans duration ni y
     client = df.iloc[0].drop(["duration", "y"]).to_dict()
     prediction = build_features(pd.DataFrame([client]))
     pd.testing.assert_frame_equal(entrainement, prediction)
+
+
+def test_nb_credits():
+    df = load_bank_data().iloc[:4].copy()
+    df["housing"] = ["no", "yes", "no", "yes"]
+    df["loan"] = ["no", "no", "yes", "yes"]
+
+    features = build_features(df)
+
+    assert features["nb_credits"].tolist() == [0, 1, 1, 2]
