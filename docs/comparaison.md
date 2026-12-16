@@ -43,3 +43,14 @@ Pour éviter les fuites de données. Le jeu de validation sert à choisir le mod
 ## Conclusion
 
 HGB obtient la meilleure PR AUC en validation croisée, avec un score de 0.426, quelle que soit la normalisation utilisée. Le choix final sera confirmé avec le coût métier enregistré dans MLflow.
+## Résultats MLflow
+
+| Modèle | Coût de validation | PR AUC CV | Seuil |
+|---|---:|---:|---:|
+| HGB | 28 435 € | 0.426 | 0.1 |
+| RF | 29 585 € | 0.416 | 0.1 |
+| Logreg | 32 110 € | 0.390 | 0.1 |
+| KNN | 32 325 € | 0.334 | 0.1 |
+
+Nous retenons HGB car son coût de validation est le plus faible.
+Le jeu de test reste réservé à l'évaluation finale du modèle.
