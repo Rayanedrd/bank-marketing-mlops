@@ -20,9 +20,8 @@ def build_features(df):
         labels=["18-29", "30-45", "46-60", "61+"],
     ).astype(str)
 
-    features["nb_credits"] = (
-        (df["housing"] == "yes").astype(int)
-        + (df["loan"] == "yes").astype(int)
+    features["nb_credits"] = (df["housing"] == "yes").astype(int) + (df["loan"] == "yes").astype(
+        int
     )
 
     return features
